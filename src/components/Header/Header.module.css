@@ -1,0 +1,60 @@
+.header-overlay {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 85px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.tickets {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-inline: 16px;
+    min-height: 40px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: border-color var(--transition);
+}
+
+.tickets:hover {
+    border-color: var(--color-primary-light);
+}
+
+.count {
+    margin-left: 14px;
+    font-size: 14px;
+    color: var(--color-primary-light);
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .content {
+        min-height: 68px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .tickets {
+        min-height: 36px;
+        font-size: 13px;
+    }
+}

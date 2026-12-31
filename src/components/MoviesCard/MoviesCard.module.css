@@ -1,0 +1,94 @@
+.card {
+    border-radius: var(--radius-medium);
+    position: relative;
+    height: 188px;
+    isolation: isolate;
+    overflow: hidden;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: end;
+    align-items: flex-start;
+    flex-direction: column;
+    padding-left: 12px;
+    padding-bottom: 12px;
+    font-weight: 900;
+    color: var(--color-text);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.card:hover {
+    outline: 3px solid var(--color-primary-light);
+    outline-offset: -3px;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.95) 0%,
+            rgba(0, 0, 0, 0.55) 30%,
+            transparent 75%
+    );
+}
+
+
+.selected {
+    outline: 3px solid var(--color-primary-light);
+    outline-offset: -3px;
+}
+
+.selected::after {
+    content: "";
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background-image: url("/icons/check-mark.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.title {
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.description {
+    font-size: 14px;
+    color: #E1DEEA;
+}
+
+@media (max-width: 768px) {
+    .card {
+        padding-left: 10px;
+        padding-bottom: 10px;
+    }
+
+    .title {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 500px) {
+    .card {
+        height: 150px;
+        padding: 10px;
+    }
+
+    .title {
+        font-size: 15px;
+    }
+
+    .description {
+        font-size: 11px;
+    }
+}

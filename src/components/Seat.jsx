@@ -1,10 +1,15 @@
 import {useCinemaStore} from "../stores/useCinemaStore.js";
+import cn from "classnames";
 
 const Seat = ( { seat } ) => {
 
     const toggleSeat = useCinemaStore(
         state => state.toggleSeat,
     );
+
+    const isBooked = useCinemaStore(
+        state => state.bookedSeats.includes(seat.id),
+    )
 
     const isSelected = useCinemaStore(
         state => state.selectedSeats.includes(seat.id)
@@ -14,9 +19,13 @@ const Seat = ( { seat } ) => {
 
     return (
         <button
-            disabled={ seat.isBooked }
+            disabled={ isBooked }
             onClick={ ()  => toggleSeat(seat.id) }
-            className={ isSelected ? "seat selected" : "seat" }
+            className={cn(
+                "seat",
+                isSelected ? "selected" : null,
+                isBooked ? "booked" : null,
+            )}
         >
             { seat.number }
         </button>

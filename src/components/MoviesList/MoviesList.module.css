@@ -1,0 +1,33 @@
+.list-overlay {
+    padding-top: 35px;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+}
+
+.title {
+    font-size: 36px;
+    font-weight: 600;
+}
+
+.movies {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 16px;
+    padding-block: 30px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 1000px) {
+    .movies {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .movies {
+        grid-template-columns: 1fr;
+    }
+}
