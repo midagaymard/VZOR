@@ -1,0 +1,26 @@
+.booking {
+    padding-block: 40px;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+@media (max-width: 1000px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .booking {
+        padding-block: 24px;
+    }
+
+    .content {
+        gap: 16px;
+    }
+}

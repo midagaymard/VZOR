@@ -5,3 +5,15 @@ export const seats = Array.from({length: 40}, (_, i) => ({
     price: 300,
     isBooked: false,
 }));
+
+export const rows = seats.reduce((acc, seat) => {
+    const rowId = seat.row - 1;
+
+    if(!acc[rowId]) {
+        acc[rowId] = [];
+    }
+
+    acc[rowId].push(seat);
+
+    return acc;
+}, []);

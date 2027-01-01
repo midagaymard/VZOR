@@ -1,0 +1,43 @@
+.ticket {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+    font-size: 15px;
+}
+
+.info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    background-color: var(--color-primary);
+    border-radius: 3px;
+}
+
+.price {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    font-size: 22px;
+    color: var(--color-text-secondary);
+    transition: color 0.2s ease;
+}
+
+.button:hover {
+    color: var(--color-error);
+}

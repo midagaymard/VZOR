@@ -1,4 +1,5 @@
-import {useCinemaStore} from "../stores/useCinemaStore.js";
+import {useCinemaStore} from "../../stores/useCinemaStore.js";
+import styles from "./Seat.module.css"
 import cn from "classnames";
 
 const Seat = ( { seat } ) => {
@@ -22,12 +23,12 @@ const Seat = ( { seat } ) => {
             disabled={ isBooked }
             onClick={ ()  => toggleSeat(seat.id) }
             className={cn(
-                "seat",
-                isSelected ? "selected" : null,
-                isBooked ? "booked" : null,
+                styles["seat"],
+                isSelected ? styles["selected"] : null,
+                isBooked ? styles["booked"] : null,
             )}
         >
-            { seat.number }
+            {isBooked ? "×" : seat.number }
         </button>
     )
 }
